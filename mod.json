@@ -1,0 +1,22 @@
+{
+  "geode": "v5.11.2",
+  "gd": {
+    "android": "2.2081"
+  },
+  "id": "lupok.fps-selector",
+  "name": "FPS Selector",
+  "version": "v0.1.0",
+  "developer": "Lupok",
+  "description": "Experimental frame-rate interval selector for Geometry Dash 2.2081 on Android.",
+  "tags": ["utility", "performance", "customization"],
+  "settings": {
+    "target-fps": {
+      "name": "Target FPS",
+      "description": "Requested frame rate. Actual FPS may be limited by the device display and Android compositor.",
+      "type": "int",
+      "default": 60,
+      "min": 30,
+      "max": 240
+    }
+  }
+}
