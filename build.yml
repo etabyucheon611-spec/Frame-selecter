@@ -1,0 +1,28 @@
+
+name: Build FPS Selector
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Android64 Geode Mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          target: Android64
+
+      - name: Upload Geode Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: FPS-Selector-Android64
+          path: build/**/*.geode
+          if-no-files-found: error
