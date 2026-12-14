@@ -1,0 +1,27 @@
+--- a/app/src/main/java/org/cocos2dx/lib/Cocos2dxRenderer.kt
++++ b/app/src/main/java/org/cocos2dx/lib/Cocos2dxRenderer.kt
+@@
+     companion object {
++        @Volatile
++        private var geodeRenderer: Cocos2dxRenderer? = null
++
++        /** Called by the FPS Selector Geode mod through JNI. 0 removes the cap. */
++        @JvmStatic
++        fun geodeSetFrameRate(rate: Int) {
++            geodeRenderer?.limitFrameRate(rate)
++        }
++
+         @JvmStatic
+         fun setAnimationInterval(@Suppress("UNUSED_PARAMETER") animationInterval: Double) {
+@@
+     private var mAnimationInterval: Long? = null
++
++    init {
++        geodeRenderer = this
++    }
+ 
+     fun limitFrameRate(rate: Int) {
+-        mAnimationInterval = NANOSECONDS_PER_SECOND/rate
++        mAnimationInterval = if (rate <= 0) null else NANOSECONDS_PER_SECOND / rate
+     }
+*** End Patch
